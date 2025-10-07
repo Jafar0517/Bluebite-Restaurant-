@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlueBite - Local Food Discovery</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  
+  <!-- AUTH SCREEN (Sign In / Sign Up) -->
+  <div id="auth-screen">
+    <h1>Welcome to BlueBite</h1>
+    <p class="subtitle">Discover local food near you</p>
+    
+    <div class="auth-buttons" id="auth-buttons">
+      <button id="signInBtn">Sign In</button>
+      <button id="signUpBtn" class="secondary">Sign Up</button>
+    </div>
+    
+    <!-- Login Form -->
+    <div class="auth-form" id="login-form">
+      <h2>Sign In to Your Account</h2>
+      <input type="email" id="login-email" placeholder="Email address" required>
+      <input type="password" id="login-password" placeholder="Password" required>
+      <a href="#" class="forgot-password-link" id="forgot-password-link">Forgot Password?</a>
+      <div class="error-message" id="login-error"></div>
+      <div class="success-message" id="login-success"></div>
+      <button id="login-submit">Sign In</button>
+      <p>Don't have an account? <a href="#" id="switch-to-signup">Sign Up</a></p>
+    </div>
+    
+    <!-- Signup Form -->
+    <div class="auth-form" id="signup-form">
+      <h2>Create an Account</h2>
+      <input type="text" id="signup-name" placeholder="Full Name" required>
+      <input type="email" id="signup-email" placeholder="Email address" required>
+      <input type="password" id="signup-password" placeholder="Password" required>
+      <input type="password" id="signup-confirm" placeholder="Confirm Password" required>
+      <div class="error-message" id="signup-error"></div>
+      <div class="success-message" id="signup-success"></div>
+      <button id="signup-submit">Sign Up</button>
+      <p>Already have an account? <a href="#" id="switch-to-login">Sign In</a></p>
+    </div>
+
+    <!-- Forgot Password Form -->
+    <div class="auth-form" id="forgot-password-form">
+      <h2>Reset Your Password</h2>
+      <p>Enter your email address and we'll send you a link to reset your password.</p>
+      <input type="email" id="forgot-email" placeholder="Email address" required>
+      <div class="error-message" id="forgot-error"></div>
+      <div class="success-message" id="forgot-success"></div>
+      <button id="forgot-submit">Send Reset Link</button>
+      <p>Remember your password? <a href="#" id="switch-to-login-from-forgot">Sign In</a></p>
+    </div>
+  </div>
+
+  <!-- MAIN PAGE CONTENT -->
+  <div class="container" id="main-content" style="display:none;">
+    <!-- Home Page -->
+    <div class="page-content active" id="home-page">
+      <header>
+        <div class="header-top">
+          <div class="logo"><i class="fas fa-utensils"></i><span>BlueBite</span></div>
+          <div class="user-actions">
+            <span class="user-name" id="user-display-name">User</span>
+            <i class="fas fa-bell"></i>
+            <button class="logout-btn" id="logout-btn" title="Logout">
+              <i class="fas fa-sign-out-alt"></i>
+            </button>
+          </div>
+        </div>
+        <div class="search-bar"><i class="fas fa-search"></i><input type="text" id="search-input" placeholder="Search for restaurants or dishes"></div>
+      </header>
+
+      <div class="categories">
+        <div class="category active" data-category="all">
+          <div class="category-icon"><i class="fas fa-utensils"></i></div>
+          <div class="category-name">All</div>
+        </div>
+        <div class="category" data-category="pizza">
+          <div class="category-icon"><i class="fas fa-pizza-slice"></i></div>
+          <div class="category-name">Pizza</div>
+        </div>
+        <div class="category" data-category="burger">
+          <div class="category-icon"><i class="fas fa-hamburger"></i></div>
+          <div class="category-name">Burgers</div>
+        </div>
+        <div class="category" data-category="dessert">
+          <div class="category-icon"><i class="fas fa-ice-cream"></i></div>
+          <div class="category-name">Desserts</div>
+        </div>
+        <div class="category" data-category="cafe">
+          <div class="category-icon"><i class="fas fa-mug-hot"></i></div>
+          <div class="category-name">Cafe</div>
+        </div>
+        <div class="category" data-category="chicken">
+          <div class="category-icon"><i class="fas fa-drumstick-bite"></i></div>
+          <div class="category-name">Chicken</div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>Featured Items</h2>
+        <a href="#">See all</a>
+      </div>
+
+      <div class="featured">
+        <div class="featured-items">
+          <div class="featured-item">
+            <img src="https://via.placeholder.com/140x100/3a7bd5/ffffff?text=Special+Pizza" alt="Special Pizza">
+            <div class="featured-item-info">
+              <div class="featured-item-name">Special Pizza</div>
+              <div class="featured-item-price">₦ 12,000</div>
+              <button class="order-now-btn" data-item="Special Pizza" data-price="12,000">Order Now</button>
+            </div>
+          </div>
+          <div class="featured-item">
+            <img src="https://via.placeholder.com/140x100/ffcc00/333333?text=BBQ+Burger" alt="BBQ Burger">
+            <div class="featured-item-info">
+              <div class="featured-item-name">BBQ Burger</div>
+              <div class="featured-item-price">₦ 9,000</div>
+              <button class="order-now-btn" data-item="BBQ Burger" data-price="9,000">Order Now</button>
+            </div>
+          </div>
+          <div class="featured-item">
+            <img src="https://via.placeholder.com/140x100/4cd964/ffffff?text=Fresh+Salad" alt="Fresh Salad">
+            <div class="featured-item-info">
+              <div class="featured-item-name">Fresh Salad</div>
+              <div class="featured-item-price">₦ 7,200</div>
+              <button class="order-now-btn" data-item="Fresh Salad" data-price="7,200">Order Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>Popular Restaurants</h2>
+        <a href="#">See all</a>
+      </div>
+
+      <div class="restaurants" id="restaurants-list">
+        <!-- Restaurants will be dynamically loaded here -->
+      </div>
+    </div>
+    
+    <!-- Explore Page -->
+    <div class="page-content" id="explore-page">
+      <header>
+        <div class="header-top">
+          <div class="logo"><i class="fas fa-utensils"></i><span>BlueBite</span></div>
+          <div class="user-actions">
+            <span class="user-name" id="user-display-name-explore">User</span>
+            <i class="fas fa-bell"></i>
+            <button class="logout-btn" id="logout-btn-explore" title="Logout">
+              <i class="fas fa-sign-out-alt"></i>
+            </button>
+          </div>
+        </div>
+        <div class="search-bar"><i class="fas fa-search"></i><input type="text" placeholder="Search for restaurants or dishes"></div>
+      </header>
+      
+      <div class="filters">
+        <div class="filter-pill active">All</div>
+        <div class="filter-pill">Fast Food</div>
+        <div class="filter-pill">Asian</div>
+        <div class="filter-pill">Italian</div>
+        <div class="filter-pill">Desserts</div>
+        <div class="filter-pill">Healthy</div>
+        <div class="filter-pill">Breakfast</div>
+      </div>
+      
+      <div class="section-title">
+        <h2>Top Restaurants</h2>
+        <a href="#">See all</a>
+      </div>
+      
+      <div class="restaurants" id="explore-restaurants">
+        <!-- Restaurants will be dynamically loaded here -->
+      </div>
+    </div>
+    
+    <!-- Orders Page -->
+    <div class="page-content" id="orders-page">
+      <header>
+        <div class="header-top">
+          <div class="logo"><i class="fas fa-utensils"></i><span>BlueBite</span></div>
+          <div class="user-actions">
+            <span class="user-name" id="user-display-name-orders">User</span>
+            <i class="fas fa-bell"></i>
+            <button class="logout-btn" id="logout-btn-orders" title="Logout">
+              <i class="fas fa-sign-out-alt"></i>
+            </button>
+          </div>
+        </div>
+        <div class="section-title">
+          <h2>My Orders</h2>
+        </div>
+      </header>
+      
+      <div id="orders-list">
+        <!-- Orders will be dynamically loaded here -->
+      </div>
+    </div>
+    
+    <!-- Profile Page -->
+    <div class="page-content" id="profile-page">
+      <div class="profile-header">
+        <div class="profile-avatar">
+          <i class="fas fa-user" id="profile-avatar-icon"></i>
+          <img id="profile-avatar-img" src="" alt="Profile Image" style="display: none;">
+          <div class="edit-icon" id="edit-avatar">
+            <i class="fas fa-camera"></i>
+          </div>
+        </div>
+        <h2 id="profile-user-name">User Name</h2>
+        <p>Registered since 2025</p>
+      </div>
+      
+      <div class="profile-stats">
+        <div class="stat">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Orders</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">1.8</div>
+          <div class="stat-label">Rating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">1</div>
+          <div class="stat-label">Coupons</div>
+        </div>
+      </div>
+      
+      <div class="profile-menu">
+        <div class="menu-item" id="edit-profile-btn">
+          <i class="fas fa-user"></i>
+          <span class="menu-text">Edit Profile</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+        <div class="menu-item" id="addresses-btn">
+          <i class="fas fa-map-marker-alt"></i>
+          <span class="menu-text">Addresses</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+        <div class="menu-item" id="payment-methods-btn">
+          <i class="fas fa-credit-card"></i>
+          <span class="menu-text">Payment Methods</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+        <div class="menu-item" id="promotions-btn">
+          <i class="fas fa-gift"></i>
+          <span class="menu-text">Promotions</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+        <div class="menu-item" id="settings-btn">
+          <i class="fas fa-cog"></i>
+          <span class="menu-text">Settings</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+        <div class="menu-item" id="help-support-btn">
+          <i class="fas fa-question-circle"></i>
+          <span class="menu-text">Help & Support</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Restaurant Menu Modal -->
+  <div class="modal" id="restaurant-menu-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title" id="restaurant-menu-title">Restaurant Menu</div>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div id="restaurant-menu-content">
+        <!-- Menu items will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Tracking Modal -->
+  <div class="modal" id="order-tracking-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Order Tracking</div>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="tracking-map">
+        <i class="fas fa-map-marked-alt"></i>
+        <p>Live Order Tracking</p>
+        <small>Your order is on the way!</small>
+      </div>
+      <div class="tracking-steps">
+        <div class="tracking-step">
+          <div class="step-icon active"><i class="fas fa-check"></i></div>
+          <div class="step-label">Order Placed</div>
+        </div>
+        <div class="tracking-step">
+          <div class="step-icon active"><i class="fas fa-utensils"></i></div>
+          <div class="step-label">Preparing</div>
+        </div>
+        <div class="tracking-step">
+          <div class="step-icon"><i class="fas fa-motorcycle"></i></div>
+          <div class="step-label">On the Way</div>
+        </div>
+        <div class="tracking-step">
+          <div class="step-icon"><i class="fas fa-home"></i></div>
+          <div class="step-label">Delivered</div>
+        </div>
+      </div>
+      <div class="order-details">
+        <h3>Order Details</h3>
+        <p id="tracking-order-items">Items will appear here</p>
+        <div class="order-total">
+          <div>Estimated Delivery</div>
+          <div id="tracking-delivery-time">25-35 min</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal" id="edit-profile-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Edit Profile</div>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="form-group">
+        <label for="profile-image">Profile Image</label>
+        <input type="file" id="profile-image" accept="image/*">
+      </div>
+      <div class="form-group">
+        <label for="profile-name">Full Name</label>
+        <input type="text" id="profile-name" placeholder="Enter your full name">
+      </div>
+      <div class="form-group">
+        <label for="profile-email">Email</label>
+        <input type="email" id="profile-email" placeholder="Enter your email">
+      </div>
+      <div class="form-group">
+        <label for="profile-phone">Phone Number</label>
+        <input type="tel" id="profile-phone" placeholder="Enter your phone number">
+      </div>
+      <button class="save-btn" id="save-profile-btn">Save Changes</button>
+    </div>
+  </div>
+
+  <!-- Addresses Modal -->
+  <div class="modal" id="addresses-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">My Addresses</div>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="map-container">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Select location on map</span>
+      </div>
+      <button class="btn btn-primary" id="add-address-btn" style="width: 100%; margin-bottom: 15px;">Add New Address</button>
+      <div class="address-list" id="address-list">
+        <!-- Addresses will be added here dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Address Modal -->
+  <div class="modal" id="address-form-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title" id="address-form-title">Add New Address</div>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="form-group">
+        <label for="address-name">Address Name</label>
+        <input type="text" id="address-name" placeholder="Home, Work, etc.">
+      </div>
+      <div class="form-group">
+        <label for="address-street">Street Address</label>
+        <input type="text" id="address-street" placeholder="Enter street address">
+      </div>
+      <div class="form-group">
+        <label for="address-city">City</label>
+        <input type="text" id="address-city" placeholder="Enter city">
+      </div>
+      <div class="form-group">
+        <label for="address-state">State</label>
+        <input type="text" id="address-state" placeholder="Enter state">
+      </div>
+      <div class="form-group">
+        <label for="address-zip">ZIP Code</label>
+        <input type="text" id="address-zip" placeholder="Enter ZIP code">
+      </div>
+      <div class="form-group">
+        <label for="address-phone">Phone Number</label>
+        <input type="tel" id="address-phone" placeholder="Enter phone number">
+      </div>
+      <button class="save-btn" id="save-address-btn">Save Address</button>
+    </div>
+  </div>
+
+  <!-- Payment Methods Modal -->
+  <div class="modal" id="payment-methods-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Payment Methods</div>
+        <button class="close-modal">&times;</button>
+      </div>
+      <button class="btn btn-primary" id="add-payment-btn" style="width: 100%; margin-bottom: 15px;">Add New Payment Method</button>
+      <div id="payment-methods-list">
+        <!-- Payment methods will be added here dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Payment Method Modal -->
+  <div class="modal" id="payment-form-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Add Payment Method</div>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="form-group">
+        <label for="payment-type">Payment Type</label>
+        <select id="payment-type">
+          <option value="credit">Credit Card</option>
+          <option value="debit">Debit Card</option>
+          <option value="paypal">PayPal</option>
+          <option value="opay">Opay</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="card-number">Card Number</label>
+        <input type="text" id="card-number" placeholder="Enter card number">
+      </div>
+      <div class="form-group">
+        <label for="card-name">Name on Card</label>
+        <input type="text" id="card-name" placeholder="Enter name on card">
+      </div>
+      <div class="form-group" style="display: flex; gap: 10px;">
+        <div style="flex: 1;">
+          <label for="card-expiry">Expiry Date</label>
+          <input type="text" id="card-expiry" placeholder="MM/YY">
+        </div>
+        <div style="flex: 1;">
+          <label for="card-cvv">CVV</label>
+          <input type="text" id="card-cvv" placeholder="CVV">
+        </div>
+      </div>
+      <button class="save-btn" id="save-payment-btn">Save Payment Method</button>
+    </div>
+  </div>
+
+  <!-- Promotions Modal -->
+  <div class="modal" id="promotions-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">My Promotions</div>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div id="promotions-list">
+        <div class="promotion-card">
+          <div class="promotion-title">Welcome Discount</div>
+          <div class="promotion-code">WELCOME10</div>
+          <div class="promotion-desc">Get 10% off on your first order</div>
+          <div class="promotion-expiry">Expires: 30/01/2025</div>
+        </div>
+        <div class="promotion-card">
+          <div class="promotion-title">Free Delivery</div>
+          <div class="promotion-code">FREEDEL</div>
+          <div class="promotion-desc">Free delivery on orders above ₦25,000</div>
+          <div class="promotion-expiry">Expires: 15/01/2025</div>
+        </div>
+        <div class="promotion-card">
+          <div class="promotion-title">Loyalty Reward</div>
+          <div class="promotion-code">LOYAL15</div>
+          <div class="promotion-desc">15% off for our loyal customers</div>
+          <div class="promotion-expiry">Expires: 28/02/2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal" id="settings-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Settings</div>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="setting-item">
+        <span>Push Notifications</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="push-notifications" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <span>Email Notifications</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="email-notifications" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <span>Location Services</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="location-services">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <span>Dark Mode</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="dark-mode">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <span>Auto-Login</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="auto-login" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <span>Fullscreen Mode</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="fullscreen-mode">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <button class="save-btn" id="save-settings-btn">Save Settings</button>
+    </div>
+  </div>
+
+  <!-- Help & Support Modal -->
+  <div class="modal" id="help-support-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Help & Support</div>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How do I place an order?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>To place an order, simply browse restaurants, select your items, and proceed to checkout.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What payment methods are accepted?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>We accept credit/debit cards, PayPal, Opay, cash on delivery, and QR code payments.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How can I track my order?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>You can track your order in the "Orders" section of the app.</p>
+        </div>
+      </div>
+      <div class="contact-support">
+        <p>Need more help?</p>
+        <button class="btn btn-primary" id="contact-support-btn">Contact Support</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal" id="payment-modal">
+    <div class="modal-content">
+      <h2>Complete Your Order</h2>
+      <p id="order-summary">Order Summary</p>
+      
+      <h3>Select Payment Method</h3>
+      <div class="payment-option" data-method="card">
+        <i class="fas fa-credit-card"></i>
+        <span>Credit/Debit Card</span>
+      </div>
+      <div class="payment-option" data-method="paypal">
+        <i class="fab fa-paypal"></i>
+        <span>PayPal</span>
+      </div>
+      <div class="payment-option" data-method="opay">
+        <i class="fas fa-mobile-alt"></i>
+        <span>Opay</span>
+      </div>
+      <div class="payment-option" data-method="cash">
+        <i class="fas fa-money-bill-wave"></i>
+        <span>Cash on Delivery</span>
+      </div>
+      <div class="payment-option" data-method="qr">
+        <i class="fas fa-qrcode"></i>
+        <span>QR Code Payment</span>
+      </div>
+      <div class="payment-option" data-method="direct">
+        <i class="fas fa-university"></i>
+        <span>Direct Bank/Wallet Transfer</span>
+      </div>
+      
+      <button class="pay-btn" id="pay-now-btn">Pay Now</button>
+      <button class="pay-btn" style="background: #666; margin-top: 10px;" id="cancel-payment">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Direct Payment Modal -->
+  <div class="modal" id="direct-payment-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Direct Bank/Wallet Transfer</div>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="direct-payment-info">
+        <h3>Payment Instructions</h3>
+        <p>To complete your order, please transfer the exact amount to one of the accounts below. After payment, your order will be processed.</p>
+        
+        <div class="account-details">
+          <h4>Bank Account Details</h4>
+          <div class="account-detail-item">
+            <span>Bank Name:</span>
+            <span>UBA BANK</span>
+          </div>
+          <div class="account-detail-item">
+            <span>Account Name:</span>
+            <span>Jafar Umar</span>
+          </div>
+          <div class="account-detail-item">
+            <span>Account Number:</span>
+            <span>0123456789 <button class="copy-btn" data-text="2215659352">Copy</button></span>
+          </div>
+        </div>
+        
+        <div class="account-details">
+          <h4>Wallet Details</h4>
+          <div class="account-detail-item">
+            <span>Opay Number:</span>
+            <span>07062631698 <button class="copy-btn" data-text="7062631698">Copy</button></span>
+          </div>
+          <div class="account-detail-item">
+            <span>Palmpay Number:</span>
+            <span>07062631698 <button class="copy-btn" data-text="7062631698">Copy</button></span>
+          </div>
+        </div>
+        
+        <div class="account-details">
+          <h4>Order Details</h4>
+          <div class="account-detail-item">
+            <span>Order Amount:</span>
+            <span id="direct-payment-amount">₦0</span>
+          </div>
+          <div class="account-detail-item">
+            <span>Reference:</span>
+            <span id="direct-payment-ref">BB-REF-12345 <button class="copy-btn" data-text="BB-REF-12345">Copy</button></span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="payment-proof">Upload Payment Proof (Screenshot/Receipt)</label>
+        <input type="file" id="payment-proof" accept="image/*">
+      </div>
+      
+      <button class="save-btn" id="confirm-direct-payment">Confirm Payment</button>
+      <button class="pay-btn" style="background: #666; margin-top: 10px;" id="cancel-direct-payment">Cancel</button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" style="display:none;">
+    <a href="#" class="nav-item active" data-page="home-page"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="#" class="nav-item" data-page="explore-page"><i class="fas fa-search"></i><span>Explore</span></a>
+    <a href="#" class="nav-item" data-page="orders-page"><i class="fas fa-shopping-bag"></i><span>Orders</span></a>
+    <a href="#" class="nav-item" data-page="profile-page"><i class="fas fa-user"></i><span>Profile</span></a>
+  </nav>
+  <script src="script.js"></script>
+</body>
+</html>

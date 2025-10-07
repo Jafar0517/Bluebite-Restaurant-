@@ -1,0 +1,1295 @@
+    document.addEventListener('DOMContentLoaded', function() {
+      // DOM Elements
+      const authScreen = document.getElementById('auth-screen');
+      const authButtons = document.getElementById('auth-buttons');
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const forgotPasswordForm = document.getElementById('forgot-password-form');
+      const mainContent = document.getElementById('main-content');
+      const bottomNav = document.querySelector('.bottom-nav');
+      const userDisplayName = document.getElementById('user-display-name');
+      const userDisplayNameExplore = document.getElementById('user-display-name-explore');
+      const userDisplayNameOrders = document.getElementById('user-display-name-orders');
+      const profileUserName = document.getElementById('profile-user-name');
+      const logoutBtn = document.getElementById('logout-btn');
+      const logoutBtnExplore = document.getElementById('logout-btn-explore');
+      const logoutBtnOrders = document.getElementById('logout-btn-orders');
+      
+      // Auth buttons
+      const signInBtn = document.getElementById('signInBtn');
+      const signUpBtn = document.getElementById('signUpBtn');
+      const loginSubmitBtn = document.getElementById('login-submit');
+      const signupSubmitBtn = document.getElementById('signup-submit');
+      const forgotPasswordLink = document.getElementById('forgot-password-link');
+      const forgotSubmitBtn = document.getElementById('forgot-submit');
+      const switchToLoginFromForgot = document.getElementById('switch-to-login-from-forgot');
+      
+      // Form switching
+      const switchToSignup = document.getElementById('switch-to-signup');
+      const switchToLogin = document.getElementById('switch-to-login');
+      
+      // Error/Success messages
+      const loginError = document.getElementById('login-error');
+      const loginSuccess = document.getElementById('login-success');
+      const signupError = document.getElementById('signup-error');
+      const signupSuccess = document.getElementById('signup-success');
+      const forgotError = document.getElementById('forgot-error');
+      const forgotSuccess = document.getElementById('forgot-success');
+      
+      // Navigation
+      const navItems = document.querySelectorAll('.nav-item');
+      const pageContents = document.querySelectorAll('.page-content');
+      
+      // Payment Modal
+      const paymentModal = document.getElementById('payment-modal');
+      const directPaymentModal = document.getElementById('direct-payment-modal');
+      const orderSummary = document.getElementById('order-summary');
+      const paymentOptions = document.querySelectorAll('.payment-option');
+      const payNowBtn = document.getElementById('pay-now-btn');
+      const cancelPaymentBtn = document.getElementById('cancel-payment');
+      const confirmDirectPaymentBtn = document.getElementById('confirm-direct-payment');
+      const cancelDirectPaymentBtn = document.getElementById('cancel-direct-payment');
+      const directPaymentAmount = document.getElementById('direct-payment-amount');
+      const directPaymentRef = document.getElementById('direct-payment-ref');
+      const copyButtons = document.querySelectorAll('.copy-btn');
+      
+      // Order buttons
+      const orderButtons = document.querySelectorAll('.order-now-btn');
+      
+      // Profile Modals
+      const editProfileModal = document.getElementById('edit-profile-modal');
+      const addressesModal = document.getElementById('addresses-modal');
+      const paymentMethodsModal = document.getElementById('payment-methods-modal');
+      const promotionsModal = document.getElementById('promotions-modal');
+      const settingsModal = document.getElementById('settings-modal');
+      const helpSupportModal = document.getElementById('help-support-modal');
+      const addressFormModal = document.getElementById('address-form-modal');
+      const paymentFormModal = document.getElementById('payment-form-modal');
+      const restaurantMenuModal = document.getElementById('restaurant-menu-modal');
+      const orderTrackingModal = document.getElementById('order-tracking-modal');
+      
+      // Profile buttons
+      const editProfileBtn = document.getElementById('edit-profile-btn');
+      const addressesBtn = document.getElementById('addresses-btn');
+      const paymentMethodsBtn = document.getElementById('payment-methods-btn');
+      const promotionsBtn = document.getElementById('promotions-btn');
+      const settingsBtn = document.getElementById('settings-btn');
+      const helpSupportBtn = document.getElementById('help-support-btn');
+      const editAvatar = document.getElementById('edit-avatar');
+      const profileImageInput = document.getElementById('profile-image');
+      const profileAvatarIcon = document.getElementById('profile-avatar-icon');
+      const profileAvatarImg = document.getElementById('profile-avatar-img');
+      
+      // Address buttons
+      const addAddressBtn = document.getElementById('add-address-btn');
+      const saveAddressBtn = document.getElementById('save-address-btn');
+      const addressList = document.getElementById('address-list');
+      
+      // Payment buttons
+      const addPaymentBtn = document.getElementById('add-payment-btn');
+      const savePaymentBtn = document.getElementById('save-payment-btn');
+      const paymentMethodsList = document.getElementById('payment-methods-list');
+      
+      // Settings buttons
+      const saveSettingsBtn = document.getElementById('save-settings-btn');
+      const darkModeToggle = document.getElementById('dark-mode');
+      const fullscreenToggle = document.getElementById('fullscreen-mode');
+      
+      // Help & Support buttons
+      const contactSupportBtn = document.getElementById('contact-support-btn');
+      
+      // FAQ items
+      const faqItems = document.querySelectorAll('.faq-item');
+      
+      // Close modal buttons
+      const closeModalButtons = document.querySelectorAll('.close-modal');
+      
+      // Categories
+      const categories = document.querySelectorAll('.category');
+      const restaurantsList = document.getElementById('restaurants-list');
+      const exploreRestaurants = document.getElementById('explore-restaurants');
+      const ordersList = document.getElementById('orders-list');
+      const searchInput = document.getElementById('search-input');
+      
+      // Current order
+      let currentOrder = null;
+      
+      // User data
+      let userData = {
+        name: '',
+        email: '',
+        phone: '',
+        profileImage: null,
+        addresses: [],
+        paymentMethods: [],
+        orders: [],
+        settings: {
+          pushNotifications: true,
+          emailNotifications: true,
+          locationServices: false,
+          darkMode: false,
+          autoLogin: true,
+          fullscreenMode: false
+        }
+      };
+      
+      // Restaurant data
+      const restaurants = [
+        {
+          id: 1,
+          name: "Pizza Palace",
+          image: "https://via.placeholder.com/414x160/1a2a6c/ffffff?text=Pizza+Palace",
+          deliveryTime: "25-35 min",
+          cuisine: "Italian • Pizza • Pasta",
+          rating: 4.7,
+          reviews: 200,
+          price: "₦ 15,000",
+          category: "pizza",
+          menu: [
+            {
+              category: "Pizzas",
+              items: [
+                { name: "Margherita Pizza", description: "Classic tomato sauce and mozzarella", price: 12300, image: "https://via.placeholder.com/80x80/1a2a6c/ffffff?text=Pizza" },
+                { name: "Pepperoni Pizza", description: "Pepperoni and mozzarella cheese", price: 17000, image: "https://via.placeholder.com/80x80/1a2a6c/ffffff?text=Pizza" },
+                { name: "Vegetarian Pizza", description: "Mixed vegetables and mozzarella", price: 13500, image: "https://via.placeholder.com/80x80/1a2a6c/ffffff?text=Pizza" }
+              ]
+            },
+            {
+              category: "Pasta",
+              items: [
+                { name: "Spaghetti Carbonara", description: "Creamy pasta with bacon and cheese", price: 8000, image: "https://via.placeholder.com/80x80/1a2a6c/ffffff?text=Pasta" },
+                { name: "Fettuccine Alfredo", description: "Creamy Alfredo sauce with fettuccine", price: 11700, image: "https://via.placeholder.com/80x80/1a2a6c/ffffff?text=Pasta" }
+              ]
+            }
+          ]
+        },
+        {
+          id: 2,
+          name: "Burger Kingdom",
+          image: "https://via.placeholder.com/414x160/3a7bd5/ffffff?text=Burger+Kingdom",
+          deliveryTime: "20-30 min",
+          cuisine: "American • Burgers • Fries",
+          rating: 4.5,
+          reviews: 150,
+          price: "₦ 13,700",
+          category: "burger",
+          menu: [
+            {
+              category: "Burgers",
+              items: [
+                { name: "Classic Cheeseburger", description: "Beef patty with cheese and veggies", price: 8400, image: "https://via.placeholder.com/80x80/3a7bd5/ffffff?text=Burger" },
+                { name: "BBQ Bacon Burger", description: "Burger with BBQ sauce and bacon", price: 19999, image: "https://via.placeholder.com/80x80/3a7bd5/ffffff?text=Burger" },
+                { name: "Veggie Burger", description: "Plant-based patty with fresh veggies", price: 15990, image: "https://via.placeholder.com/80x80/3a7bd5/ffffff?text=Burger" }
+              ]
+            },
+            {
+              category: "Sides",
+              items: [
+                { name: "French Fries", description: "Crispy golden fries", price: 3990, image: "https://via.placeholder.com/80x80/3a7bd5/ffffff?text=Fries" },
+                { name: "Onion Rings", description: "Crispy battered onion rings", price: 4990, image: "https://via.placeholder.com/80x80/3a7bd5/ffffff?text=Rings" }
+              ]
+            }
+          ]
+        },
+        {
+          id: 3,
+          name: "Sweet Delights",
+          image: "https://via.placeholder.com/414x160/ff6b6b/ffffff?text=Sweet+Delights",
+          deliveryTime: "15-25 min",
+          cuisine: "Desserts • Cakes • Ice Cream",
+          rating: 4.8,
+          reviews: 120,
+          price: "₦ 3,000",
+          category: "dessert",
+          menu: [
+            {
+              category: "Cakes",
+              items: [
+                { name: "Chocolate Cake", description: "Rich chocolate cake with frosting", price: 6990, image: "https://via.placeholder.com/80x80/ff6b6b/ffffff?text=Cake" },
+                { name: "Cheesecake", description: "Creamy New York style cheesecake", price: 7990, image: "https://via.placeholder.com/80x80/ff6b6b/ffffff?text=Cake" }
+              ]
+            },
+            {
+              category: "Ice Cream",
+              items: [
+                { name: "Vanilla Ice Cream", description: "Classic vanilla bean ice cream", price: 4990, image: "https://via.placeholder.com/80x80/ff6b6b/ffffff?text=Ice+Cream" },
+                { name: "Chocolate Sundae", description: "Chocolate ice cream with toppings", price: 5990, image: "https://via.placeholder.com/80x80/ff6b6b/ffffff?text=Sundae" }
+              ]
+            }
+          ]
+        },
+        {
+          id: 4,
+          name: "Coffee Corner",
+          image: "https://via.placeholder.com/414x160/4cd964/ffffff?text=Coffee+Corner",
+          deliveryTime: "10-20 min",
+          cuisine: "Coffee • Tea • Pastries",
+          rating: 4.6,
+          reviews: 180,
+          price: "₦ 7,300",
+          category: "cafe",
+          menu: [
+            {
+              category: "Coffee",
+              items: [
+                { name: "Espresso", description: "Strong black coffee", price: 3990, image: "https://via.placeholder.com/80x80/4cd964/ffffff?text=Coffee" },
+                { name: "Cappuccino", description: "Espresso with steamed milk", price: 4990, image: "https://via.placeholder.com/80x80/4cd964/ffffff?text=Coffee" },
+                { name: "Latte", description: "Espresso with lots of milk", price: 4990, image: "https://via.placeholder.com/80x80/4cd964/ffffff?text=Coffee" }
+              ]
+            },
+            {
+              category: "Pastries",
+              items: [
+                { name: "Croissant", description: "Buttery French croissant", price: 2990, image: "https://via.placeholder.com/80x80/4cd964/ffffff?text=Croissant" },
+                { name: "Blueberry Muffin", description: "Fresh muffin with blueberries", price: 3490, image: "https://via.placeholder.com/80x80/4cd964/ffffff?text=Muffin" }
+              ]
+            }
+          ]
+        },
+        {
+          id: 5,
+          name: "Chicken Express",
+          image: "https://via.placeholder.com/414x160/ffcc00/333333?text=Chicken+Express",
+          deliveryTime: "20-30 min",
+          cuisine: "Chicken • Fast Food • Fried",
+          rating: 4.4,
+          reviews: 160,
+          price: "₦ 17,000",
+          category: "chicken",
+          menu: [
+            {
+              category: "Chicken",
+              items: [
+                { name: "Fried Chicken Basket", description: "Crispy fried chicken pieces", price: 9990, image: "https://via.placeholder.com/80x80/ffcc00/333333?text=Chicken" },
+                { name: "Chicken Wings", description: "Spicy or mild chicken wings", price: 8990, image: "https://via.placeholder.com/80x80/ffcc00/333333?text=Wings" },
+                { name: "Chicken Sandwich", description: "Crispy chicken fillet sandwich", price: 7990, image: "https://via.placeholder.com/80x80/ffcc00/333333?text=Sandwich" }
+              ]
+            },
+            {
+              category: "Sides",
+              items: [
+                { name: "Coleslaw", description: "Creamy cabbage salad", price: 2990, image: "https://via.placeholder.com/80x80/ffcc00/333333?text=Slaw" },
+                { name: "Mashed Potatoes", description: "Creamy mashed potatoes", price: 3490, image: "https://via.placeholder.com/80x80/ffcc00/333333?text=Potatoes" }
+              ]
+            }
+          ]
+        }
+      ];
+      
+      // Show login form
+      signInBtn.addEventListener('click', function() {
+        authButtons.style.display = 'none';
+        loginForm.classList.add('active');
+      });
+      
+      // Show signup form
+      signUpBtn.addEventListener('click', function() {
+        authButtons.style.display = 'none';
+        signupForm.classList.add('active');
+      });
+      
+      // Show forgot password form
+      forgotPasswordLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        loginForm.classList.remove('active');
+        forgotPasswordForm.classList.add('active');
+      });
+      
+      // Switch from forgot password to login
+      switchToLoginFromForgot.addEventListener('click', function(e) {
+        e.preventDefault();
+        forgotPasswordForm.classList.remove('active');
+        loginForm.classList.add('active');
+      });
+      
+      // Switch to signup form
+      switchToSignup.addEventListener('click', function(e) {
+        e.preventDefault();
+        loginForm.classList.remove('active');
+        signupForm.classList.add('active');
+      });
+      
+      // Switch to login form
+      switchToLogin.addEventListener('click', function(e) {
+        e.preventDefault();
+        signupForm.classList.remove('active');
+        loginForm.classList.add('active');
+      });
+      
+      // Login functionality
+      loginSubmitBtn.addEventListener('click', function() {
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+        
+        // Simple validation
+        if (!email || !password) {
+          showError(loginError, 'Please fill in all fields');
+          return;
+        }
+        
+        // Simulate login process (in a real app, this would call an API)
+        simulateLogin(email, password);
+      });
+      
+      // Signup functionality
+      signupSubmitBtn.addEventListener('click', function() {
+        const name = document.getElementById('signup-name').value;
+        const email = document.getElementById('signup-email').value;
+        const password = document.getElementById('signup-password').value;
+        const confirm = document.getElementById('signup-confirm').value;
+        
+        // Simple validation
+        if (!name || !email || !password || !confirm) {
+          showError(signupError, 'Please fill in all fields');
+          return;
+        }
+        
+        if (password !== confirm) {
+          showError(signupError, 'Passwords do not match');
+          return;
+        }
+        
+        if (password.length < 6) {
+          showError(signupError, 'Password should be at least 6 characters');
+          return;
+        }
+        
+        // Simulate signup process (in a real app, this would call an API)
+        simulateSignup(name, email, password);
+      });
+      
+      // Forgot password functionality
+      forgotSubmitBtn.addEventListener('click', function() {
+        const email = document.getElementById('forgot-email').value;
+        
+        if (!email) {
+          showError(forgotError, 'Please enter your email address');
+          return;
+        }
+        
+        // Simulate sending reset link
+        setTimeout(() => {
+          showSuccess(forgotSuccess, 'Password reset link has been sent to your email');
+          setTimeout(() => {
+            forgotPasswordForm.classList.remove('active');
+            loginForm.classList.add('active');
+          }, 2000);
+        }, 1000);
+      });
+      
+      // Logout functionality
+      function setupLogoutButtons() {
+        const logoutButtons = [logoutBtn, logoutBtnExplore, logoutBtnOrders];
+        
+        logoutButtons.forEach(button => {
+          if (button) {
+            button.addEventListener('click', function() {
+              // Clear user data from localStorage
+              localStorage.removeItem('user');
+              localStorage.removeItem('userData');
+              
+              // Reset forms
+              resetForms();
+              
+              // Show auth screen
+              authScreen.style.display = 'flex';
+              mainContent.style.display = 'none';
+              bottomNav.style.display = 'none';
+              
+              // Show auth buttons
+              authButtons.style.display = 'block';
+              loginForm.classList.remove('active');
+              signupForm.classList.remove('active');
+              forgotPasswordForm.classList.remove('active');
+            });
+          }
+        });
+      }
+      
+      // Navigation functionality
+      navItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // Remove active class from all nav items
+          navItems.forEach(navItem => {
+            navItem.classList.remove('active');
+          });
+          
+          // Add active class to clicked nav item
+          this.classList.add('active');
+          
+          // Hide all page contents
+          pageContents.forEach(page => {
+            page.classList.remove('active');
+          });
+          
+          // Show the selected page
+          const pageId = this.getAttribute('data-page');
+          document.getElementById(pageId).classList.add('active');
+          
+          // Load specific content for each page
+          if (pageId === 'home-page') {
+            loadRestaurants('all');
+          } else if (pageId === 'explore-page') {
+            loadExploreRestaurants();
+          } else if (pageId === 'orders-page') {
+            loadOrders();
+          }
+        });
+      });
+      
+      // Category filtering
+      categories.forEach(category => {
+        category.addEventListener('click', function() {
+          // Remove active class from all categories
+          categories.forEach(cat => {
+            cat.classList.remove('active');
+          });
+          
+          // Add active class to clicked category
+          this.classList.add('active');
+          
+          // Filter restaurants by category
+          const categoryType = this.getAttribute('data-category');
+          loadRestaurants(categoryType);
+        });
+      });
+      
+      // Search functionality
+      searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        filterRestaurants(searchTerm);
+      });
+      
+      // Order functionality
+      function setupOrderButtons() {
+        const orderButtons = document.querySelectorAll('.order-now-btn');
+        
+        orderButtons.forEach(button => {
+          button.addEventListener('click', function() {
+            const item = this.getAttribute('data-item');
+            const price = this.getAttribute('data-price');
+            const restaurant = this.getAttribute('data-restaurant');
+            const restaurantId = this.getAttribute('data-restaurant-id');
+            
+            if (item && price) {
+              // Single item order
+              currentOrder = {
+                type: 'item',
+                name: item,
+                price: price
+              };
+              orderSummary.textContent = `Order: ${item} - ₦${price}`;
+              paymentModal.style.display = 'flex';
+            } else if (restaurantId) {
+              // Restaurant order - show menu
+              showRestaurantMenu(restaurantId);
+            }
+          });
+        });
+      }
+      
+      // Payment functionality
+      paymentOptions.forEach(option => {
+        option.addEventListener('click', function() {
+          // Remove selected class from all options
+          paymentOptions.forEach(opt => {
+            opt.classList.remove('selected');
+          });
+          
+          // Add selected class to clicked option
+          this.classList.add('selected');
+          
+          // If direct payment is selected, show direct payment modal
+          if (this.getAttribute('data-method') === 'direct') {
+            paymentModal.style.display = 'none';
+            setupDirectPayment();
+          }
+        });
+      });
+      
+      // Pay now button
+      payNowBtn.addEventListener('click', function() {
+        const selectedPayment = document.querySelector('.payment-option.selected');
+        
+        if (!selectedPayment) {
+          alert('Please select a payment method');
+          return;
+        }
+        
+        const paymentMethod = selectedPayment.getAttribute('data-method');
+        
+        // Simulate payment processing
+        simulatePayment(paymentMethod);
+      });
+      
+      // Cancel payment
+      cancelPaymentBtn.addEventListener('click', function() {
+        paymentModal.style.display = 'none';
+        currentOrder = null;
+      });
+      
+      // Direct payment functionality
+      function setupDirectPayment() {
+        if (!currentOrder) return;
+        
+        // Generate a unique reference
+        const ref = 'BB-' + Date.now().toString().slice(-6);
+        
+        // Set payment details
+        directPaymentAmount.textContent = `₦${currentOrder.price}`;
+        directPaymentRef.textContent = ref;
+        
+        // Update copy buttons with new reference
+        document.querySelectorAll('.copy-btn[data-text]').forEach(btn => {
+          if (btn.getAttribute('data-text').startsWith('BB-')) {
+            btn.setAttribute('data-text', ref);
+          }
+        });
+        
+        // Show direct payment modal
+        directPaymentModal.style.display = 'flex';
+      }
+      
+      // Confirm direct payment
+      confirmDirectPaymentBtn.addEventListener('click', function() {
+        // In a real app, you would verify the payment here
+        // For this demo, we'll just simulate a successful payment
+        
+        // Show processing message
+        confirmDirectPaymentBtn.textContent = 'Processing...';
+        confirmDirectPaymentBtn.disabled = true;
+        
+        setTimeout(() => {
+          // Reset button
+          confirmDirectPaymentBtn.textContent = 'Confirm Payment';
+          confirmDirectPaymentBtn.disabled = false;
+          
+          // Hide modal
+          directPaymentModal.style.display = 'none';
+          
+          // Create order
+          const orderId = 'ORD' + Date.now().toString().slice(-6);
+          const order = {
+            id: orderId,
+            items: currentOrder.name + (currentOrder.restaurant ? ` from ${currentOrder.restaurant}` : ''),
+            total: currentOrder.price,
+            status: 'preparing',
+            deliveryTime: '25-35 min',
+            date: new Date().toLocaleDateString(),
+            paymentMethod: 'Direct Transfer',
+            paymentStatus: 'Pending Verification'
+          };
+          
+          userData.orders.unshift(order);
+          saveUserData();
+          
+          // Show success message
+          alert('Your payment has been received and is being verified. Your order will be processed once verification is complete.');
+          
+          // Redirect to orders page
+          navItems.forEach(item => item.classList.remove('active'));
+          document.querySelector('[data-page="orders-page"]').classList.add('active');
+          pageContents.forEach(page => page.classList.remove('active'));
+          document.getElementById('orders-page').classList.add('active');
+          loadOrders();
+          
+          // Reset current order
+          currentOrder = null;
+        }, 2000);
+      });
+      
+      // Cancel direct payment
+      cancelDirectPaymentBtn.addEventListener('click', function() {
+        directPaymentModal.style.display = 'none';
+        paymentModal.style.display = 'flex';
+      });
+      
+      // Copy to clipboard functionality
+      copyButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const textToCopy = this.getAttribute('data-text');
+          
+          // Create a temporary textarea element
+          const textarea = document.createElement('textarea');
+          textarea.value = textToCopy;
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          
+          // Show copied message
+          const originalText = this.textContent;
+          this.textContent = 'Copied!';
+          setTimeout(() => {
+            this.textContent = originalText;
+          }, 2000);
+        });
+      });
+      
+      // Profile functionality
+      editProfileBtn.addEventListener('click', function() {
+        showModal(editProfileModal);
+        loadProfileData();
+      });
+      
+      addressesBtn.addEventListener('click', function() {
+        showModal(addressesModal);
+        loadAddresses();
+      });
+      
+      paymentMethodsBtn.addEventListener('click', function() {
+        showModal(paymentMethodsModal);
+        loadPaymentMethods();
+      });
+      
+      promotionsBtn.addEventListener('click', function() {
+        showModal(promotionsModal);
+      });
+      
+      settingsBtn.addEventListener('click', function() {
+        showModal(settingsModal);
+        loadSettings();
+      });
+      
+      helpSupportBtn.addEventListener('click', function() {
+        showModal(helpSupportModal);
+      });
+      
+      // Edit avatar
+      editAvatar.addEventListener('click', function() {
+        profileImageInput.click();
+      });
+      
+      profileImageInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            profileAvatarImg.src = e.target.result;
+            profileAvatarImg.style.display = 'block';
+            profileAvatarIcon.style.display = 'none';
+            
+            // Save to user data
+            userData.profileImage = e.target.result;
+            saveUserData();
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+      
+      // Save profile
+      document.getElementById('save-profile-btn').addEventListener('click', function() {
+        userData.name = document.getElementById('profile-name').value;
+        userData.email = document.getElementById('profile-email').value;
+        userData.phone = document.getElementById('profile-phone').value;
+        
+        // Update UI
+        profileUserName.textContent = userData.name;
+        userDisplayName.textContent = userData.name;
+        userDisplayNameExplore.textContent = userData.name;
+        userDisplayNameOrders.textContent = userData.name;
+        
+        saveUserData();
+        hideModal(editProfileModal);
+        alert('Profile updated successfully!');
+      });
+      
+      // Address functionality
+      addAddressBtn.addEventListener('click', function() {
+        document.getElementById('address-form-title').textContent = 'Add New Address';
+        resetAddressForm();
+        showModal(addressFormModal);
+      });
+      
+      saveAddressBtn.addEventListener('click', function() {
+        const address = {
+          name: document.getElementById('address-name').value,
+          street: document.getElementById('address-street').value,
+          city: document.getElementById('address-city').value,
+          state: document.getElementById('address-state').value,
+          zip: document.getElementById('address-zip').value,
+          phone: document.getElementById('address-phone').value
+        };
+        
+        userData.addresses.push(address);
+        saveUserData();
+        loadAddresses();
+        hideModal(addressFormModal);
+        alert('Address saved successfully!');
+      });
+      
+      // Payment methods functionality
+      addPaymentBtn.addEventListener('click', function() {
+        showModal(paymentFormModal);
+      });
+      
+      savePaymentBtn.addEventListener('click', function() {
+        const paymentMethod = {
+          type: document.getElementById('payment-type').value,
+          number: document.getElementById('card-number').value,
+          name: document.getElementById('card-name').value,
+          expiry: document.getElementById('card-expiry').value,
+          cvv: document.getElementById('card-cvv').value
+        };
+        
+        userData.paymentMethods.push(paymentMethod);
+        saveUserData();
+        loadPaymentMethods();
+        hideModal(paymentFormModal);
+        alert('Payment method added successfully!');
+      });
+      
+      // Settings functionality
+      function loadSettings() {
+        document.getElementById('push-notifications').checked = userData.settings.pushNotifications;
+        document.getElementById('email-notifications').checked = userData.settings.emailNotifications;
+        document.getElementById('location-services').checked = userData.settings.locationServices;
+        document.getElementById('dark-mode').checked = userData.settings.darkMode;
+        document.getElementById('auto-login').checked = userData.settings.autoLogin;
+        document.getElementById('fullscreen-mode').checked = userData.settings.fullscreenMode;
+      }
+      
+      saveSettingsBtn.addEventListener('click', function() {
+        userData.settings.pushNotifications = document.getElementById('push-notifications').checked;
+        userData.settings.emailNotifications = document.getElementById('email-notifications').checked;
+        userData.settings.locationServices = document.getElementById('location-services').checked;
+        userData.settings.darkMode = document.getElementById('dark-mode').checked;
+        userData.settings.autoLogin = document.getElementById('auto-login').checked;
+        userData.settings.fullscreenMode = document.getElementById('fullscreen-mode').checked;
+        
+        saveUserData();
+        applySettings();
+        hideModal(settingsModal);
+        alert('Settings saved successfully!');
+      });
+      
+      // Apply settings
+      function applySettings() {
+        // Apply dark mode
+        if (userData.settings.darkMode) {
+          document.body.classList.add('dark-mode');
+        } else {
+          document.body.classList.remove('dark-mode');
+        }
+        
+        // Apply fullscreen mode
+        if (userData.settings.fullscreenMode) {
+          document.body.classList.add('fullscreen');
+        } else {
+          document.body.classList.remove('fullscreen');
+        }
+      }
+      
+      // Contact support functionality
+      contactSupportBtn.addEventListener('click', function() {
+        alert('Our support team will contact you shortly. Thank you for reaching out!');
+        hideModal(helpSupportModal);
+      });
+      
+      // FAQ functionality
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', function() {
+          item.classList.toggle('active');
+        });
+      });
+      
+      // Close modal functionality
+      closeModalButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const modal = this.closest('.modal');
+          hideModal(modal);
+        });
+      });
+      
+      // Close modal when clicking outside
+      window.addEventListener('click', function(e) {
+        if (e.target.classList.contains('modal')) {
+          hideModal(e.target);
+        }
+      });
+      
+      // Load restaurants based on category
+      function loadRestaurants(category) {
+        restaurantsList.innerHTML = '';
+        
+        const filteredRestaurants = category === 'all' 
+          ? restaurants 
+          : restaurants.filter(restaurant => restaurant.category === category);
+        
+        if (filteredRestaurants.length === 0) {
+          restaurantsList.innerHTML = '<p style="text-align: center; padding: 20px;">No restaurants found in this category.</p>';
+          return;
+        }
+        
+        filteredRestaurants.forEach(restaurant => {
+          const restaurantCard = document.createElement('div');
+          restaurantCard.className = 'restaurant-card';
+          restaurantCard.innerHTML = `
+            <div class="restaurant-image">
+              <img src="${restaurant.image}" alt="${restaurant.name}">
+              <div class="delivery-time">${restaurant.deliveryTime}</div>
+            </div>
+            <div class="restaurant-info">
+              <div class="restaurant-name">${restaurant.name}</div>
+              <div class="cuisine-type">${restaurant.cuisine}</div>
+              <div class="rating-price">
+                <div class="rating"><i class="fas fa-star"></i> ${restaurant.rating} (${restaurant.reviews}+)</div>
+                <div class="price">${restaurant.price}</div>
+              </div>
+              <button class="order-now-btn" data-restaurant="${restaurant.name}" data-restaurant-id="${restaurant.id}">View Menu</button>
+            </div>
+          `;
+          restaurantsList.appendChild(restaurantCard);
+        });
+        
+        // Re-setup order buttons for the new content
+        setupOrderButtons();
+      }
+      
+      // Load explore restaurants
+      function loadExploreRestaurants() {
+        exploreRestaurants.innerHTML = '';
+        
+        restaurants.forEach(restaurant => {
+          const restaurantCard = document.createElement('div');
+          restaurantCard.className = 'restaurant-card';
+          restaurantCard.innerHTML = `
+            <div class="restaurant-image">
+              <img src="${restaurant.image}" alt="${restaurant.name}">
+              <div class="delivery-time">${restaurant.deliveryTime}</div>
+            </div>
+            <div class="restaurant-info">
+              <div class="restaurant-name">${restaurant.name}</div>
+              <div class="cuisine-type">${restaurant.cuisine}</div>
+              <div class="rating-price">
+                <div class="rating"><i class="fas fa-star"></i> ${restaurant.rating} (${restaurant.reviews}+)</div>
+                <div class="price">${restaurant.price}</div>
+              </div>
+              <button class="order-now-btn" data-restaurant="${restaurant.name}" data-restaurant-id="${restaurant.id}">View Menu</button>
+            </div>
+          `;
+          exploreRestaurants.appendChild(restaurantCard);
+        });
+        
+        // Re-setup order buttons for the new content
+        setupOrderButtons();
+      }
+      
+      // Filter restaurants based on search term
+      function filterRestaurants(searchTerm) {
+        const restaurantCards = document.querySelectorAll('.restaurant-card');
+        
+        restaurantCards.forEach(card => {
+          const restaurantName = card.querySelector('.restaurant-name').textContent.toLowerCase();
+          const cuisineType = card.querySelector('.cuisine-type').textContent.toLowerCase();
+          
+          if (restaurantName.includes(searchTerm) || cuisineType.includes(searchTerm)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+      
+      // Show restaurant menu
+      function showRestaurantMenu(restaurantId) {
+        const restaurant = restaurants.find(r => r.id == restaurantId);
+        if (!restaurant) return;
+        
+        document.getElementById('restaurant-menu-title').textContent = `${restaurant.name} Menu`;
+        const menuContent = document.getElementById('restaurant-menu-content');
+        menuContent.innerHTML = '';
+        
+        restaurant.menu.forEach(category => {
+          const categoryElement = document.createElement('div');
+          categoryElement.className = 'menu-category';
+          categoryElement.innerHTML = `<div class="menu-category-title">${category.category}</div>`;
+          
+          category.items.forEach(item => {
+            const itemElement = document.createElement('div');
+            itemElement.className = 'menu-item-card';
+            itemElement.innerHTML = `
+              <div class="menu-item-image">
+                <img src="${item.image}" alt="${item.name}">
+              </div>
+              <div class="menu-item-details">
+                <div class="menu-item-name">${item.name}</div>
+                <div class="menu-item-description">${item.description}</div>
+                <div class="menu-item-price">₦${item.price.toLocaleString()}</div>
+              </div>
+              <button class="add-to-cart-btn" data-item="${item.name}" data-price="${item.price}">Add</button>
+            `;
+            categoryElement.appendChild(itemElement);
+          });
+          
+          menuContent.appendChild(categoryElement);
+        });
+        
+        // Add event listeners to add to cart buttons
+        const addToCartButtons = menuContent.querySelectorAll('.add-to-cart-btn');
+        addToCartButtons.forEach(button => {
+          button.addEventListener('click', function() {
+            const item = this.getAttribute('data-item');
+            const price = this.getAttribute('data-price');
+            
+            currentOrder = {
+              type: 'item',
+              name: item,
+              price: price,
+              restaurant: restaurant.name
+            };
+            
+            orderSummary.textContent = `Order: ${item} from ${restaurant.name} - ₦${price}`;
+            hideModal(restaurantMenuModal);
+            paymentModal.style.display = 'flex';
+          });
+        });
+        
+        showModal(restaurantMenuModal);
+      }
+      
+      // Load orders
+      function loadOrders() {
+        ordersList.innerHTML = '';
+        
+        if (userData.orders.length === 0) {
+          ordersList.innerHTML = '<p style="text-align: center; padding: 20px;">You have no orders yet.</p>';
+          return;
+        }
+        
+        userData.orders.forEach((order, index) => {
+          const orderCard = document.createElement('div');
+          orderCard.className = 'order-card';
+          orderCard.innerHTML = `
+            <div class="order-header">
+              <div>Order #${order.id}</div>
+              <div class="order-status status-${order.status === 'delivered' ? 'delivered' : order.status === 'preparing' ? 'preparing' : 'on-the-way'}">${order.status.charAt(0).toUpperCase() + order.status.slice(1)}</div>
+            </div>
+            <div class="order-details">
+              <div class="order-items">${order.items}</div>
+              <div class="order-total">
+                <div>Total</div>
+                <div>₦${order.total}</div>
+              </div>
+              ${order.status !== 'delivered' ? `<button class="btn btn-primary track-order" data-order-index="${index}">Track Order</button>` : ''}
+            </div>
+          `;
+          ordersList.appendChild(orderCard);
+        });
+        
+        // Add event listeners to track order buttons
+        const trackOrderButtons = document.querySelectorAll('.track-order');
+        trackOrderButtons.forEach(button => {
+          button.addEventListener('click', function() {
+            const orderIndex = this.getAttribute('data-order-index');
+            showOrderTracking(orderIndex);
+          });
+        });
+      }
+      
+      // Show order tracking
+      function showOrderTracking(orderIndex) {
+        const order = userData.orders[orderIndex];
+        if (!order) return;
+        
+        document.getElementById('tracking-order-items').textContent = order.items;
+        document.getElementById('tracking-delivery-time').textContent = order.deliveryTime;
+        
+        showModal(orderTrackingModal);
+      }
+      
+      // Helper functions
+      function showModal(modal) {
+        modal.style.display = 'flex';
+      }
+      
+      function hideModal(modal) {
+        modal.style.display = 'none';
+      }
+      
+      function loadProfileData() {
+        document.getElementById('profile-name').value = userData.name || '';
+        document.getElementById('profile-email').value = userData.email || '';
+        document.getElementById('profile-phone').value = userData.phone || '';
+        
+        if (userData.profileImage) {
+          profileAvatarImg.src = userData.profileImage;
+          profileAvatarImg.style.display = 'block';
+          profileAvatarIcon.style.display = 'none';
+        }
+      }
+      
+      function loadAddresses() {
+        addressList.innerHTML = '';
+        
+        if (userData.addresses.length === 0) {
+          addressList.innerHTML = '<p>No addresses saved yet.</p>';
+          return;
+        }
+        
+        userData.addresses.forEach((address, index) => {
+          const addressItem = document.createElement('div');
+          addressItem.className = 'address-item';
+          addressItem.innerHTML = `
+            <div class="address-name">${address.name}</div>
+            <div>${address.street}, ${address.city}, ${address.state} ${address.zip}</div>
+            <div>Phone: ${address.phone}</div>
+            <div class="address-actions">
+              <button class="btn btn-secondary delete-address" data-index="${index}">Delete</button>
+            </div>
+          `;
+          addressList.appendChild(addressItem);
+        });
+        
+        // Add delete event listeners
+        document.querySelectorAll('.delete-address').forEach(button => {
+          button.addEventListener('click', function() {
+            const index = parseInt(this.getAttribute('data-index'));
+            userData.addresses.splice(index, 1);
+            saveUserData();
+            loadAddresses();
+          });
+        });
+      }
+      
+      function loadPaymentMethods() {
+        paymentMethodsList.innerHTML = '';
+        
+        if (userData.paymentMethods.length === 0) {
+          paymentMethodsList.innerHTML = '<p>No payment methods saved yet.</p>';
+          return;
+        }
+        
+        userData.paymentMethods.forEach((method, index) => {
+          const paymentItem = document.createElement('div');
+          paymentItem.className = 'payment-method';
+          paymentItem.innerHTML = `
+            <i class="fas fa-credit-card"></i>
+            <div class="payment-info">
+              <div class="payment-name">${method.name}</div>
+              <div>**** **** **** ${method.number.slice(-4)}</div>
+              <div>Expires: ${method.expiry}</div>
+            </div>
+            <button class="btn btn-secondary delete-payment" data-index="${index}">Delete</button>
+          `;
+          paymentMethodsList.appendChild(paymentItem);
+        });
+        
+        // Add delete event listeners
+        document.querySelectorAll('.delete-payment').forEach(button => {
+          button.addEventListener('click', function() {
+            const index = parseInt(this.getAttribute('data-index'));
+            userData.paymentMethods.splice(index, 1);
+            saveUserData();
+            loadPaymentMethods();
+          });
+        });
+      }
+      
+      function resetAddressForm() {
+        document.getElementById('address-name').value = '';
+        document.getElementById('address-street').value = '';
+        document.getElementById('address-city').value = '';
+        document.getElementById('address-state').value = '';
+        document.getElementById('address-zip').value = '';
+        document.getElementById('address-phone').value = '';
+      }
+      
+      function saveUserData() {
+        localStorage.setItem('userData', JSON.stringify(userData));
+      }
+      
+      function loadUserData() {
+        const savedData = localStorage.getItem('userData');
+        if (savedData) {
+          userData = JSON.parse(savedData);
+          applySettings();
+        }
+      }
+      
+      function showError(element, message) {
+        element.textContent = message;
+        element.style.display = 'block';
+        
+        // Hide error after 3 seconds
+        setTimeout(() => {
+          element.style.display = 'none';
+        }, 3000);
+      }
+      
+      function showSuccess(element, message) {
+        element.textContent = message;
+        element.style.display = 'block';
+        
+        // Hide success after 3 seconds
+        setTimeout(() => {
+          element.style.display = 'none';
+        }, 3000);
+      }
+      
+      // Simulate login process
+      function simulateLogin(email, password) {
+        // In a real app, this would be an API call
+        setTimeout(() => {
+          // Check if user exists in localStorage
+          const users = JSON.parse(localStorage.getItem('users') || '[]');
+          const user = users.find(u => u.email === email && u.password === password);
+          
+          if (user) {
+            // Save user to localStorage (simulating session)
+            localStorage.setItem('user', JSON.stringify(user));
+            
+            // Load user data
+            loadUserData();
+            userData.name = user.name;
+            userData.email = user.email;
+            saveUserData();
+            
+            // Show success message
+            showSuccess(loginSuccess, 'Login successful! Redirecting...');
+            
+            // Enter app after a short delay
+            setTimeout(enterApp, 1500);
+          } else {
+            showError(loginError, 'Invalid email or password');
+          }
+        }, 800);
+      }
+      
+      // Simulate signup process
+      function simulateSignup(name, email, password) {
+        // In a real app, this would be an API call
+        setTimeout(() => {
+          // Get existing users from localStorage
+          const users = JSON.parse(localStorage.getItem('users') || '[]');
+          
+          // Check if email already exists
+          if (users.some(user => user.email === email)) {
+            showError(signupError, 'Email already registered');
+            return;
+          }
+          
+          // Create new user
+          const newUser = {
+            name,
+            email,
+            password // In a real app, password would be hashed
+          };
+          
+          // Save user to localStorage
+          users.push(newUser);
+          localStorage.setItem('users', JSON.stringify(users));
+          localStorage.setItem('user', JSON.stringify(newUser));
+          
+          // Initialize user data
+          userData.name = name;
+          userData.email = email;
+          saveUserData();
+          
+          // Show success message
+          showSuccess(signupSuccess, 'Account created successfully! Redirecting...');
+          
+          // Enter app after a short delay
+          setTimeout(enterApp, 1500);
+        }, 800);
+      }
+      
+      // Simulate payment process
+      function simulatePayment(method) {
+        // Show processing message
+        payNowBtn.textContent = 'Processing...';
+        payNowBtn.disabled = true;
+        
+        setTimeout(() => {
+          // Reset button
+          payNowBtn.textContent = 'Pay Now';
+          payNowBtn.disabled = false;
+          
+          // Hide modal
+          paymentModal.style.display = 'none';
+          
+          // Create order
+          const orderId = 'ORD' + Date.now().toString().slice(-6);
+          const order = {
+            id: orderId,
+            items: currentOrder.name + (currentOrder.restaurant ? ` from ${currentOrder.restaurant}` : ''),
+            total: currentOrder.price,
+            status: 'preparing',
+            deliveryTime: '25-35 min',
+            date: new Date().toLocaleDateString(),
+            paymentMethod: method
+          };
+          
+          userData.orders.unshift(order);
+          saveUserData();
+          
+          // Show success message
+          alert(`Payment successful with ${method}! Your order has been placed.`);
+          
+          // Redirect to orders page
+          navItems.forEach(item => item.classList.remove('active'));
+          document.querySelector('[data-page="orders-page"]').classList.add('active');
+          pageContents.forEach(page => page.classList.remove('active'));
+          document.getElementById('orders-page').classList.add('active');
+          loadOrders();
+          
+          // Reset current order
+          currentOrder = null;
+        }, 2000);
+      }
+      
+      // Enter the app
+      function enterApp() {
+        // Get user data
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        
+        // Update UI with user name
+        if (user.name) {
+          userDisplayName.textContent = user.name;
+          userDisplayNameExplore.textContent = user.name;
+          userDisplayNameOrders.textContent = user.name;
+          profileUserName.textContent = user.name;
+        }
+        
+        // Load initial content
+        loadRestaurants('all');
+        loadOrders();
+        
+        // Show main content
+        authScreen.style.display = 'none';
+        mainContent.style.display = 'block';
+        bottomNav.style.display = 'flex';
+        
+        // Setup logout buttons
+        setupLogoutButtons();
+        
+        // Setup order buttons
+        setupOrderButtons();
+      }
+      
+      // Reset forms
+      function resetForms() {
+        document.getElementById('login-email').value = '';
+        document.getElementById('login-password').value = '';
+        document.getElementById('signup-name').value = '';
+        document.getElementById('signup-email').value = '';
+        document.getElementById('signup-password').value = '';
+        document.getElementById('signup-confirm').value = '';
+        document.getElementById('forgot-email').value = '';
+      }
+      
+      // Check if user is already logged in
+      function checkAuthStatus() {
+        const user = localStorage.getItem('user');
+        if (user) {
+          loadUserData();
+          enterApp();
+        }
+      }
+      
+      // Check authentication status on page load
+      checkAuthStatus();
+    });
